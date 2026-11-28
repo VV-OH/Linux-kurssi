@@ -1,0 +1,13 @@
+[Unit]
+Description=Week 5 Chat Application
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/viikko5
+Environment="PATH=/home/ubuntu/viikko5/venv/bin"
+ExecStart=/home/ubuntu/viikko5/venv/bin/gunicorn --bind 127.0.0.1:8002 app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
