@@ -197,7 +197,7 @@ ON viikko5db.* TO 'viikko5user'@'localhost';
     to the internet. Nginx handles public HTTP traffic
     and forwards requests to the application.
 </p>
-
+"""
 @app.route("/health")
 def health():
 
