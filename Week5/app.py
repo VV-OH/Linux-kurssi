@@ -1,7 +1,6 @@
 from flask import Flask, request, session
 import mysql.connector
 import requests
-import os
 import uuid
 
 app = Flask(__name__)
@@ -92,7 +91,7 @@ def health():
     try:
         with open("version.txt", "r") as file:
             commit = file.read().strip()
-    except:
+    except FileNotFoundError:
         commit = "unknown"
 
     return {
