@@ -3,7 +3,6 @@ import mysql.connector
 import requests
 import os
 import uuid
-import sys
 
 print("DB_USER =", os.getenv("DB_USER"), flush=True)
 
