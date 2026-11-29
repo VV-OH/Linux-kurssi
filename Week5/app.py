@@ -32,7 +32,9 @@ def home():
         prompt = request.form["message"]
 
         cursor.execute(
-            "INSERT INTO messages (session_id, role, message) VALUES (%s, %s, %s)",
+            "INSERT INTO messages "
+            "(session_id, role, message) "
+            "VALUES (%s, %s, %s)",
             (session_id, "user", prompt)
         )
         conn.commit()
@@ -49,7 +51,9 @@ def home():
         response_text = r.json()["response"]
 
         cursor.execute(
-            "INSERT INTO messages (session_id, role, message) VALUES (%s, %s, %s)",
+            "INSERT INTO messages "
+            "(session_id, role, message) "
+            "VALUES (%s, %s, %s)",
             (session_id, "assistant", response_text)
         )
         conn.commit()

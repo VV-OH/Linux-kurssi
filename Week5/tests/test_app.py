@@ -7,7 +7,7 @@ sys.path.append(
     )
 )
 
-from app import app
+from app import app  # noqa: E402
 
 
 def test_health():
