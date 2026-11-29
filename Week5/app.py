@@ -1,6 +1,7 @@
 from flask import Flask, request, session
 import mysql.connector
 import requests
+import os
 import uuid
 
 app = Flask(__name__)
@@ -9,10 +10,10 @@ app.secret_key = "change_this_later"
 
 def get_db():
     return mysql.connector.connect(
-        host="localhost",
-        user="viikko5user",
-        password="viikko5",
-        database="viikko5db"
+        host=os.getenv("DB_HOST"),
+        user=os.getenv("DB_USER"),
+        password=os.getenv("DB_PASSWORD"),
+        database=os.getenv("DB_NAME")
     )
 
 
