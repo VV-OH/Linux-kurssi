@@ -91,7 +91,8 @@ def home():
 
     <h3>1. Links</h3>
 <ul>
-    <li><a href="https://github.com/VV-OH/Linux-kurssi/tree/main/Week5">GitHub repo</a></li>
+    <li><a href="https://github.com/VV-OH/Linux-kurssi/tree/main/Week5">
+        GitHub repo</a></li>
 </ul>
 
 <h3>Architecture</h3>
@@ -109,7 +110,8 @@ def home():
     <li>Pull requests and pushes run linting and automated tests.</li>
     <li>Tests mock the database and Ollama.</li>
     <li>Successful pushes to main trigger automatic deployment.</li>
-    <li>Deployment copies code, installs dependencies and updates configurations.</li>
+    <li>Deployment copies code, installs dependencies and
+        updates configurations.</li>
     <li>Nginx configuration is tested before reloading.</li>
     <li>The health endpoint verifies deployment using the Git commit SHA.</li>
 </ul>
@@ -198,6 +200,8 @@ ON viikko5db.* TO 'viikko5user'@'localhost';
     and forwards requests to the application.
 </p>
 """
+
+
 @app.route("/health")
 def health():
 
