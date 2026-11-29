@@ -88,8 +88,15 @@ def home():
 
 @app.route("/health")
 def health():
+
+    try:
+        with open("version.txt", "r") as file:
+            commit = file.read().strip()
+    except:
+        commit = "unknown"
+
     return {
-        "commit": os.getenv("GIT_SHA", "development")
+        "commit": commit
     }
 
 

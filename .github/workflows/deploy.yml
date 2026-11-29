@@ -25,6 +25,8 @@ jobs:
 
             git pull origin main
 
+            echo "${{ github.event.workflow_run.head_sha }}" > Week5/version.txt
+
             sudo systemctl restart viikko5
 
             for i in {1..10}; do
