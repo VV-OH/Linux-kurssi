@@ -3,12 +3,16 @@ import mysql.connector
 import requests
 import os
 import uuid
+import sys
+
+print("DB_USER =", os.getenv("DB_USER"), flush=True)
 
 app = Flask(__name__)
 app.secret_key = "change_this_later"
 
 
 def get_db():
+
     return mysql.connector.connect(
         host=os.getenv("DB_HOST"),
         user=os.getenv("DB_USER"),
